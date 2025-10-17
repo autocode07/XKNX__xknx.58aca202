@@ -1,0 +1,8 @@
+[run]
+source = xknx
+
+omit =
+
+
+[report]
+precision = 2

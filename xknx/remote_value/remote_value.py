@@ -14,33 +14,21 @@ class RemoteValue():
     """Class for managing remote knx value."""
 
     # pylint: disable=too-many-instance-attributes
-    def __init__(self,
-                 xknx,
-                 group_address=None,
-                 group_address_state=None,
-                 sync_state=True,
-                 device_name=None,
-                 feature_name=None,
-                 after_update_cb=None):
+    def __init__(self, xknx, group_address=None, group_address_state=None,
+        sync_state=True, device_name=None, feature_name=None, after_update_cb=None
+        ):
         """Initialize RemoteValue class."""
-        # pylint: disable=too-many-arguments
         self.xknx = xknx
-        if isinstance(group_address, (str, int)):
-            group_address = GroupAddress(group_address)
-        if isinstance(group_address_state, (str, int)):
-            group_address_state = GroupAddress(group_address_state)
-
         self.group_address = group_address
         self.group_address_state = group_address_state
-        self.device_name = "Unknown" \
-            if device_name is None else device_name
-        self.feature_name = "Unknown" \
-            if feature_name is None else feature_name
+        self.sync_state = sync_state
+        self.device_name = device_name
+        self.feature_name = feature_name
         self.after_update_cb = after_update_cb
         self.payload = None
-
-        if sync_state and self.group_address_state:
-            self.xknx.state_updater.register_remote_value(self, tracker_options=sync_state)
+    
+        if self.sync_state and self.readable:
+            self.xknx.state_updater.register_remote_value(self)
 
     def __del__(self):
         """Destructor. Removing self from StateUpdater if was registered."""

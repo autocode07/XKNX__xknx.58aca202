@@ -333,7 +333,8 @@ class Cover(Device):
     @property
     def supports_angle(self):
         """Return if cover supports tilt angle."""
-        return self.angle.initialized
+        """TODO: Implement this function"""
+        pass
 
     def __eq__(self, other):
         """Equal operator."""

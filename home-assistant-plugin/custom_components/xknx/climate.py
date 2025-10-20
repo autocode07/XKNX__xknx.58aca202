@@ -139,11 +139,8 @@ async def async_setup_platform(hass, config, async_add_entities, discovery_info=
 @callback
 def async_add_entities_discovery(hass, discovery_info, async_add_entities):
     """Set up climates for KNX platform configured within platform."""
-    entities = []
-    for device_name in discovery_info[ATTR_DISCOVER_DEVICES]:
-        device = hass.data[DATA_XKNX].xknx.devices[device_name]
-        entities.append(KNXClimate(device))
-    async_add_entities(entities)
+    """TODO: Implement this function"""
+    pass
 
 
 @callback

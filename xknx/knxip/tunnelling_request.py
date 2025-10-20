@@ -30,8 +30,8 @@ class TunnellingRequest(KNXIPBody):
 
     def calculated_length(self):
         """Get length of KNX/IP body."""
-        return TunnellingRequest.HEADER_LENGTH + \
-            self.cemi.calculated_length()
+        """TODO: Implement this function"""
+        pass
 
     def from_knx(self, raw):
         """Parse/deserialize from KNX/IP raw data."""

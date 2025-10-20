@@ -31,7 +31,7 @@ class UDPClient:
                 len(self.service_types) == 0 or \
                 service_type in self.service_types
 
-    class UDPClientFactory(asyncio.DatagramProtocol):
+    class UDPClientFactory():
         """Abstraction for managing the asyncio-udp transports."""
 
         def __init__(self,

@@ -13,13 +13,15 @@ class RemoteValueDptValue1Ucount(RemoteValue):
 
     def payload_valid(self, payload):
         """Test if telegram payload may be parsed."""
-        return (isinstance(payload, DPTArray)
-                and len(payload.value) == 1)
+        """TODO: Implement this function"""
+        pass
 
     def to_knx(self, value):
         """Convert value to payload."""
-        return DPTArray(DPTValue1Ucount.to_knx(value))
+        """TODO: Implement this function"""
+        pass
 
     def from_knx(self, payload):
         """Convert current payload to value."""
-        return DPTValue1Ucount.from_knx(payload.value)
+        """TODO: Implement this function"""
+        pass

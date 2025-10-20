@@ -386,11 +386,10 @@ class DPTHeatFlowRate(DPT4ByteFloat):
 
 class DPTHeatQuantity(DPT4ByteFloat):
     """DPT 14.037 DPT_Value_Heat_Quantity."""
-
     dpt_main_number = 14
     dpt_sub_number = 37
-    value_type = "heat_quantity"
-    unit = "J"
+    value_type = 'heat_quantity'
+    unit = 'J'
 
 
 class DPTImpedance(DPT4ByteFloat):

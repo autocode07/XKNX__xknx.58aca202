@@ -119,51 +119,8 @@ class CEMIFrame():
 
     def from_knx_data_link_layer(self, cemi):
         """Parse L_DATA_IND, CEMIMessageCode.L_Data_REQ, CEMIMessageCode.L_DATA_CON."""
-        if len(cemi) < 11:
-            # eg. ETS Line-Scan issues L_DATA_IND with length 10
-            raise UnsupportedCEMIMessage("CEMI too small. Length: {0}; CEMI: {1}".format(len(cemi), cemi))
-
-        # AddIL (Additional Info Length), as specified within
-        # KNX Chapter 3.6.3/4.1.4.3 "Additional information."
-        # Additional information is not yet parsed.
-        addil = cemi[1]
-
-        self.flags = cemi[2 + addil] * 256 + cemi[3 + addil]
-
-        self.src_addr = PhysicalAddress((cemi[4 + addil], cemi[5 + addil]))
-
-        if self.flags & CEMIFlags.DESTINATION_GROUP_ADDRESS:
-            self.dst_addr = GroupAddress((cemi[6 + addil], cemi[7 + addil]),
-                                         levels=self.xknx.address_format)
-        else:
-            self.dst_addr = PhysicalAddress((cemi[6 + addil], cemi[7 + addil]))
-
-        self.mpdu_len = cemi[8 + addil]
-
-        # TPCI (transport layer control information)   -> First 14 bit
-        # APCI (application layer control information) -> Last  10 bit
-
-        tpci_apci = cemi[9 + addil] * 256 + cemi[10 + addil]
-
-        try:
-            self.cmd = APCICommand(tpci_apci & 0xFFC0)
-        except ValueError:
-            raise UnsupportedCEMIMessage(
-                "APCI not supported: {0:#012b}".format(tpci_apci & 0xFFC0))
-
-        apdu = cemi[10 + addil:]
-        if len(apdu) != self.mpdu_len:
-            raise CouldNotParseKNXIP(
-                "APDU LEN should be {} but is {}".format(
-                    self.mpdu_len, len(apdu)))
-
-        if len(apdu) == 1:
-            apci = tpci_apci & DPTBinary.APCI_BITMASK
-            self.payload = DPTBinary(apci)
-        else:
-            self.payload = DPTArray(cemi[11 + addil:])
-
-        return 10 + addil + len(apdu)
+        """TODO: Implement this function"""
+        pass
 
     def to_knx(self):
         """Serialize to KNX/IP raw data."""

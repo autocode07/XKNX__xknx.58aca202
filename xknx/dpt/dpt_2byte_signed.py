@@ -18,43 +18,33 @@ class DPT2ByteSigned(DPTBase):
 
     DPT 8.***
     """
-
     value_min = -32768
     value_max = 32767
     dpt_main_number = 8
     dpt_sub_number = None
-    value_type = "2byte_signed"
-    unit = ""
+    value_type = '2byte_signed'
+    unit = ''
     resolution = 1
     payload_length = 2
-
-    _struct_format = ">h"
+    _struct_format = '>h'
 
     @classmethod
     def from_knx(cls, raw):
         """Parse/deserialize from KNX/IP raw data."""
-        cls.test_bytesarray(raw)
-
-        try:
-            return struct.unpack(cls._struct_format, bytes(raw))[0]
-        except struct.error:
-            raise ConversionError("Cant parse %s" % cls.__name__, raw=raw)
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def to_knx(cls, value):
         """Serialize to KNX/IP raw data."""
-        try:
-            knx_value = int(value)
-            if not cls._test_boundaries(knx_value):
-                raise ValueError
-            return tuple(struct.pack(cls._struct_format, knx_value))
-        except (ValueError, struct.error):
-            raise ConversionError("Cant serialize %s" % cls.__name__, value=value)
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def _test_boundaries(cls, value):
         """Test if value is within defined range for this object."""
-        return cls.value_min <= value <= cls.value_max
+        """TODO: Implement this function"""
+        pass
 
 
 class DPTValue2Count(DPT2ByteSigned):

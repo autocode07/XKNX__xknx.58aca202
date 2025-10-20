@@ -84,14 +84,11 @@ class DPTHVACMode(_DPTClimateMode):
 
     DPT 20.102
     """
-
-    SUPPORTED_MODES = {
-        0: HVACOperationMode.AUTO,
-        1: HVACOperationMode.COMFORT,
-        2: HVACOperationMode.STANDBY,
-        3: HVACOperationMode.NIGHT,
-        4: HVACOperationMode.FROST_PROTECTION}
-    SUPPORTED_MODES_INV = dict((reversed(item) for item in SUPPORTED_MODES.items()))
+    SUPPORTED_MODES = {(0): HVACOperationMode.AUTO, (1): HVACOperationMode.
+        COMFORT, (2): HVACOperationMode.STANDBY, (3): HVACOperationMode.
+        NIGHT, (4): HVACOperationMode.FROST_PROTECTION}
+    SUPPORTED_MODES_INV = dict(reversed(item) for item in SUPPORTED_MODES.
+        items())
 
 
 class DPTControllerStatus(_DPTClimateMode):

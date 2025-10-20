@@ -23,28 +23,12 @@ class RemoteValueClimateMode(RemoteValue):
         HVAC_CONTR_MODE = DPTHVACContrMode
         HVAC_MODE = DPTHVACMode
 
-    def __init__(self,
-                 xknx,
-                 group_address=None,
-                 group_address_state=None,
-                 sync_state=True,
-                 device_name=None,
-                 feature_name="Climate Mode",
-                 climate_mode_type=None,
-                 after_update_cb=None):
+    def __init__(self, xknx, group_address=None, group_address_state=None,
+        sync_state=True, device_name=None, feature_name='Climate Mode',
+        climate_mode_type=None, after_update_cb=None):
         """Initialize remote value of KNX climate mode."""
-        # pylint: disable=too-many-arguments
-        super().__init__(xknx,
-                         group_address=group_address,
-                         group_address_state=group_address_state,
-                         sync_state=sync_state,
-                         device_name=device_name,
-                         feature_name=feature_name,
-                         after_update_cb=after_update_cb)
-        if not isinstance(climate_mode_type, self.ClimateModeType):
-            raise ConversionError("invalid climate mode type",
-                                  climate_mode_type=climate_mode_type, device_name=device_name, feature_name=feature_name)
-        self._climate_mode_transcoder = climate_mode_type.value
+        """TODO: Implement this function"""
+        pass
 
     def supported_operation_modes(self):
         """Return a list of all supported operation modes."""
